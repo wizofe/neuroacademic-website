@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 10, 10, 20;
+  --background-end-rgb: 15, 23, 42;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: rgb(var(--foreground-rgb));
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--background-start-rgb)),
+      rgb(var(--background-end-rgb))
+    );
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(14, 165, 233, 0.3);
+    color: white;
+  }
+}
+
+@layer components {
+  .neural-glow {
+    box-shadow:
+      0 0 20px rgba(14, 165, 233, 0.3),
+      0 0 40px rgba(139, 92, 246, 0.2),
+      0 0 60px rgba(217, 70, 239, 0.1);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 via-violet-400 to-neural-400;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-glass {
+    @apply bg-slate-900/50 backdrop-blur-xl border border-slate-700/50 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium
+           bg-gradient-to-r from-primary-500 to-primary-600
+           hover:from-primary-400 hover:to-primary-500
+           text-white shadow-lg shadow-primary-500/25
+           transition-all duration-300 hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium
+           bg-slate-800 border border-slate-700
+           hover:bg-slate-700 hover:border-slate-600
+           text-slate-200 transition-all duration-300;
+  }
+
+  .nav-link {
+    @apply relative text-slate-300 hover:text-white transition-colors duration-200
+           after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5
+           after:bg-primary-500 after:transition-all after:duration-300
+           hover:after:w-full;
+  }
+
+  .brain-gradient {
+    background: conic-gradient(
+      from 0deg at 50% 50%,
+      #0ea5e9 0deg,
+      #8b5cf6 120deg,
+      #d946ef 240deg,
+      #0ea5e9 360deg
+    );
+  }
+}
+
+/* Neural network animation styles */
+.neural-node {
+  animation: neuralPulse 3s ease-in-out infinite;
+}
+
+.neural-node:nth-child(2n) {
+  animation-delay: 0.5s;
+}
+
+.neural-node:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+.neural-node:nth-child(4n) {
+  animation-delay: 1.5s;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(15, 23, 42);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(51, 65, 85);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(71, 85, 105);
+}
+
+/* Smooth gradient borders */
+.gradient-border {
+  position: relative;
+  background: rgb(15, 23, 42);
+  border-radius: 1rem;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #0ea5e9, #8b5cf6, #d946ef);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
